@@ -19,12 +19,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Android SDK kurulumu
+        uses: android-actions/setup-android@v4
+
+      - name: Android SDK 34
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-
-      - name: Android SDK
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
       - name: APK olustur
         working-directory: proje
@@ -34,3 +37,4 @@ jobs:
         with:
           name: MuayeneHatirlatici-APK
           path: proje/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
